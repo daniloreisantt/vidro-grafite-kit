@@ -1,0 +1,64 @@
+/* Aplique a classe vg ao contêiner da interface. As medidas usam rem. */
+.vg {
+  color-scheme: dark;
+  --vg-bg: #101112;
+  --vg-surface: #1B1D1F;
+  --vg-raised: #27292B;
+  --vg-glass-fill: rgb(27 29 31 / 78%);
+  --vg-text: #F5F5F5;
+  --vg-muted: #B6B8BA;
+  --vg-accent: #00B2ED;
+  --vg-on-accent: #071116;
+  --vg-accent-hover: #39C4F2;
+  --vg-accent-active: #00A1DC;
+  --vg-border: #424549;
+  --vg-control-border: #85898D;
+  --vg-focus: #80DFFF;
+  --vg-error: #FFB5AF;
+  --vg-success: #ABDFC1;
+  --vg-disabled-bg: #2D2F31;
+  --vg-disabled-text: #AFB1B3;
+
+  --vg-font: Roboto, "Segoe UI", system-ui, sans-serif;
+  --vg-mono: ui-monospace, Consolas, monospace;
+  --vg-caption: 0.75rem;
+  --vg-caption-line: 1rem;
+  --vg-small: 0.875rem;
+  --vg-small-line: 1.25rem;
+  --vg-body: 1rem;
+  --vg-body-line: 1.5rem;
+  --vg-section: 1.25rem;
+  --vg-section-line: 1.75rem;
+  --vg-title: 1.75rem;
+  --vg-title-line: 2.125rem;
+  --vg-normal: 400;
+  --vg-medium: 500;
+  --vg-bold: 700;
+
+  --vg-s1: 0.25rem;
+  --vg-s2: 0.5rem;
+  --vg-s3: 0.75rem;
+  --vg-s4: 1rem;
+  --vg-s6: 1.5rem;
+  --vg-s8: 2rem;
+  --vg-s12: 3rem;
+  --vg-radius-control: 0.75rem;
+  --vg-radius-panel: 1.25rem;
+  --vg-radius-pill: 999px;
+  --vg-target: 2.75rem;
+  --vg-blur: 20px;
+  --vg-focus-width: 3px;
+  --vg-focus-offset: 3px;
+  --vg-fast: 140ms;
+  font: var(--vg-normal) var(--vg-body)/var(--vg-body-line) var(--vg-font);
+  background-color: var(--vg-bg);
+  color: var(--vg-text);
+}
+
+@media (min-width: 48rem) {
+  .vg { --vg-title: 2.25rem; --vg-title-line: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg { --vg-fast: 0ms; }
+}

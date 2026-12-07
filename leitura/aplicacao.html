@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aplicação em projetos · Vidro Grafite</title><link rel="stylesheet" href="../assets/manual.css"></head><body><a href="#principal" class="skip">Pular para o conteúdo</a><header class="mast"><div class="wrap"><a class="brand" href="../guia.html">Vidro Grafite</a><nav aria-label="Atalhos"><a href="../leitura/galeria.html">Galeria</a><a href="../assets/web/componentes.html">Demonstração</a><a href="../leitura/aplicacao.html">Usar a skill</a></nav></div></header><div class="reader wrap"><nav class="side" aria-label="Capítulos e seções"><a href="fundamentos.html">Fundamentos</a><a href="componentes.html">Componentes</a><a href="layouts.html">Layouts por tarefa</a><a href="galeria.html">Galeria de referências</a><a href="aplicacao.html" aria-current="page">Aplicação em projetos</a><a href="revisao.html">Revisão de interface</a><p class="inside">Nesta página</p><a class="toc" href="#incorporar-o-tema-na-web">Incorporar o tema na web</a><a class="toc" href="#pedidos-que-acionam-a-skill">Pedidos que acionam a skill</a><a class="toc" href="#como-compor-um-briefing-para-outra-ia">Como compor um briefing para outra IA</a><a class="toc" href="#usar-o-pacote-em-outra-maquina-ou-repositorio">Usar o pacote em outra máquina ou repositório</a><a class="toc" href="#evoluir-o-padrao">Evoluir o padrão</a></nav><main id="principal" class="prose"><h1 id="aplicacao-em-um-projeto">Aplicação em um projeto</h1>
+<p>Comece pela tarefa, pelo dispositivo e pelas informações que precisam ficar visíveis ao mesmo tempo. Um sistema de reservas pode aproveitar a relação entre grade e detalhe da Agenda. Uma fila de aprovações pode usar a relação entre lista e item aberto de Chamados. O nome do produto é secundário nessa escolha.</p>
+<h2 id="incorporar-o-tema-na-web">Incorporar o tema na web</h2>
+<p>Copie <a href="../assets/web/tokens.css">tokens.css</a> e <a href="../assets/web/componentes.css">componentes.css</a> para o diretório de estilos do projeto. Carregue os tokens primeiro. Aplique a classe <code>vg</code> ao ancestral comum dos componentes. Abaixo, os arquivos estão ao lado da página HTML.</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;componentes.css&quot;&gt;
+
+&lt;main class=&quot;vg&quot; lang=&quot;pt-BR&quot;&gt;
+  &lt;section class=&quot;vg-glass&quot; aria-labelledby=&quot;titulo-filtros&quot;&gt;
+    &lt;h2 id=&quot;titulo-filtros&quot;&gt;Filtrar pedidos&lt;/h2&gt;
+    &lt;form action=&quot;/pedidos&quot; method=&quot;get&quot;&gt;
+      &lt;label for=&quot;cliente&quot;&gt;Cliente&lt;/label&gt;
+      &lt;input id=&quot;cliente&quot; name=&quot;cliente&quot; class=&quot;vg-input&quot; type=&quot;search&quot;&gt;
+      &lt;button class=&quot;vg-button vg-button--primary&quot; type=&quot;submit&quot;&gt;
+        Aplicar filtros
+      &lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+</code></pre>
+<p>O exemplo supõe uma rota de consulta <code>/pedidos</code>. Ligue o formulário ao fluxo real do produto. Para experimentar controles localmente, abra a <a href="../assets/web/componentes.html">demonstração de componentes</a>.</p>
+<h3 id="se-o-projeto-ja-tem-componentes">Se o projeto já tem componentes</h3>
+<ol>
+<li>Encontre o provedor de tema, as variáveis existentes e os controles que já implementam foco, validação e navegação.</li>
+<li>Associe as cores pelo papel. O fundo da página usa <code>--vg-bg</code>, o campo usa uma superfície e o rótulo do botão primário usa <code>--vg-on-accent</code>. Uma borda decorativa e a borda que identifica um campo têm requisitos visuais diferentes.</li>
+<li>Aplique o tema a uma rota representativa. Mantenha a lógica de confirmação, o estado selecionado e os atalhos que o usuário já conhece. Inclua no teste um rótulo longo em português e um campo com erro.</li>
+<li>Compare a rota em duas larguras com a referência de tarefa mais próxima. Quando os mesmos ajustes atendem a várias rotas, mova-os para o componente compartilhado. Uma exceção de um editor pode ficar no próprio editor.</li>
+</ol>
+<p>Em React, as classes entram em <code>className</code> e o rótulo usa <code>htmlFor</code>. Em Vue, use <code>class</code> e <code>:class</code> conforme o estado. Em ambos, a folha do tema pode atender aos componentes atuais. Um modal renderizado em um portal precisa de um ancestral <code>vg</code> no destino para herdar as variáveis. Se a aplicação já define cores globais em tokens, um adaptador local pode manter os dois vocabulários alinhados.</p>
+<h3 id="transpor-para-android-ou-outro-cliente-nativo">Transpor para Android ou outro cliente nativo</h3>
+<p>Transfira os papéis para o sistema de tema da plataforma, como <code>surface</code>, <code>onSurface</code>, ação primária e conteúdo sobre ação primária. Converta espaçamento e alvo de toque para unidades lógicas da plataforma e tamanhos de texto para unidades que respeitem a escala do sistema. Valide com fonte ampliada e navegação por leitor de tela. A barra de status e o indicador de bateria da referência pertencem ao sistema operacional.</p>
+<h2 id="pedidos-que-acionam-a-skill">Pedidos que acionam a skill</h2>
+<p><strong>Para um mockup</strong></p>
+<blockquote>
+<p>Use $vidro-grafite para desenhar uma imagem de uma central de reservas para PC. A pessoa precisa selecionar um horário, ver a capacidade restante e confirmar uma reserva. Use a Agenda como referência de organização e Chamados como referência do painel de detalhe.</p>
+</blockquote>
+<p><strong>Para adaptar um sistema existente</strong></p>
+<blockquote>
+<p>Use $vidro-grafite na tela de pedidos deste projeto. Reaproveite a tabela, a busca e o formulário existentes. Em celular, priorize cliente, valor e situação e preserve o pedido selecionado ao abrir o detalhe.</p>
+</blockquote>
+<p><strong>Para revisar</strong></p>
+<blockquote>
+<p>Compare a tela de relatórios com o padrão $vidro-grafite. Avalie a leitura dos valores, o foco de teclado, a seleção do período e o uso do ciano. Mostre os ajustes por componente.</p>
+</blockquote>
+<h2 id="como-compor-um-briefing-para-outra-ia">Como compor um briefing para outra IA</h2>
+<p>Inclua o fluxo, a largura de destino, as informações essenciais, o estado mostrado e a ação principal. Anexe o print do material e uma referência com estrutura próxima. Especifique em cada anexo o aspecto que ele representa. Isso permite que um produto novo tenha hierarquia e conteúdo próprios.</p>
+<p><strong>Exemplo de especificação para imagem.</strong> Tela web de conciliação de despesas em português, em formato horizontal. Mostrar uma transação pendente selecionada na coluna esquerda e, à direita, valores do extrato e do comprovante para comparação. A ação principal é “Confirmar vínculo”. Usar o painel de fila de Chamados para a organização, o Financeiro para alinhamento dos valores e o print Android para a superfície grafite desfocada. Preservar a nitidez dos números, dar cor à ação principal e identificar a diferença de valores por texto e ícone.</p>
+<h2 id="usar-o-pacote-em-outra-maquina-ou-repositorio">Usar o pacote em outra máquina ou repositório</h2>
+<p>Extraia o ZIP antes de abrir o guia para que os caminhos relativos de imagens, exemplos e capítulos funcionem. A pasta <code>vidro-grafite</code> contém a skill inteira. Para uso pessoal no Codex, coloque essa pasta em <code>~/.agents/skills/</code>. Para disponibilizá-la junto de um projeto, a localização é <code>.agents/skills/</code> dentro desse repositório. Escolha um dos escopos para evitar entradas duplicadas. Para outro agente de desenvolvimento, forneça a pasta e indique a leitura de <a href="../SKILL.md">SKILL.md</a>. <a href="https://developers.openai.com/codex/skills">Documentação de skills do Codex</a></p>
+<h2 id="evoluir-o-padrao">Evoluir o padrão</h2>
+<p>Se faltar um componente, registre o fluxo que ele resolve, a anatomia, os estados, o comportamento em largura reduzida e um exemplo visual. Reutilize os papéis existentes. Quando um novo papel semântico for necessário, acrescente-o primeiro nos tokens e depois descreva em que contexto ele se aplica. Conferir o exemplo ao lado de uma tela operacional e de uma tela de leitura ajuda a detectar regras muito específicas para apenas um produto.</p>
+</main></div><footer class="foot"><div class="wrap"><span>Vidro Grafite · Guia de interface</span><a href="../guia.html">Início do guia</a></div></footer></body></html>

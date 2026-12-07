@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vidro Grafite"
+  short_description: "Guia visual para interfaces web e mobile em grafite e ciano"
+  default_prompt: "Use $vidro-grafite para aplicar o padrão visual ao fluxo deste projeto."

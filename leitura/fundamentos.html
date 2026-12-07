@@ -1,0 +1,128 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fundamentos · Vidro Grafite</title><link rel="stylesheet" href="../assets/manual.css"></head><body><a href="#principal" class="skip">Pular para o conteúdo</a><header class="mast"><div class="wrap"><a class="brand" href="../guia.html">Vidro Grafite</a><nav aria-label="Atalhos"><a href="../leitura/galeria.html">Galeria</a><a href="../assets/web/componentes.html">Demonstração</a><a href="../leitura/aplicacao.html">Usar a skill</a></nav></div></header><div class="reader wrap"><nav class="side" aria-label="Capítulos e seções"><a href="fundamentos.html" aria-current="page">Fundamentos</a><a href="componentes.html">Componentes</a><a href="layouts.html">Layouts por tarefa</a><a href="galeria.html">Galeria de referências</a><a href="aplicacao.html">Aplicação em projetos</a><a href="revisao.html">Revisão de interface</a><p class="inside">Nesta página</p><a class="toc" href="#cor-por-funcao">Cor por função</a><a class="toc" href="#vidro-e-planos">Vidro e planos</a><a class="toc" href="#tipografia-e-dados">Tipografia e dados</a><a class="toc" href="#espaco-e-forma">Espaço e forma</a><a class="toc" href="#leitura-da-composicao">Leitura da composição</a></nav><main id="principal" class="prose"><h1 id="fundamentos-visuais">Fundamentos visuais</h1>
+<p>O print de origem mostra uma navegação sobre um fundo quase preto. À esquerda aparecem formas cinza largas e desfocadas. Letras e ícones permanecem nítidos. O botão azul separa a ação de criar dos controles de consulta. Nos mockups aprovados, a mesma combinação sustenta tanto uma conversa no celular quanto um editor de vídeo com dezenas de controles no PC. <a href="../references/imagens/referencia-android.jpeg">Print de origem</a> · <a href="galeria.html">Galeria das aplicações</a></p>
+<p>As características visíveis orientam o desenho. Os valores numéricos abaixo são escolhas de implementação do <strong>Vidro Grafite</strong>. Um bitmap combina densidade de pixels, escala de exibição e composição de camadas. A fonte instalada, a opacidade de cada camada e o raio de desfoque originais permanecem indeterminados. Os valores canônicos desta implementação ficam em <a href="../assets/web/tokens.css">tokens.css</a>.</p>
+<p>No JPEG de 751 × 1600 px, a cor mais frequente no interior amostrado do botão foi <code>#00B1FF</code> (x de 35 a 379, y de 1500 a 1574). Na amostra da região direita, foi <code>#0D0D0D</code> (x de 400 a 734, y de 80 a 1479). Essas medidas descrevem os pixels do arquivo recebido. A paleta do pacote estabelece <code>#00B2ED</code> para a ação e <code>#101112</code> para o fundo.</p>
+<h2 id="cor-por-funcao">Cor por função</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Token CSS</th>
+<th>Valor</th>
+<th>Onde aplicar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fundo geral</td>
+<td><code>--vg-bg</code></td>
+<td><code>#101112</code></td>
+<td>Área de trabalho, fundo da página</td>
+</tr>
+<tr>
+<td>Superfície</td>
+<td><code>--vg-surface</code></td>
+<td><code>#1B1D1F</code></td>
+<td>Painel de leitura, formulário e base opaca do vidro</td>
+</tr>
+<tr>
+<td>Superfície elevada</td>
+<td><code>--vg-raised</code></td>
+<td><code>#27292B</code></td>
+<td>Item selecionado, menu ou controle secundário</td>
+</tr>
+<tr>
+<td>Texto principal</td>
+<td><code>--vg-text</code></td>
+<td><code>#F5F5F5</code></td>
+<td>Títulos, nomes, valores, texto em superfície escura</td>
+</tr>
+<tr>
+<td>Texto auxiliar</td>
+<td><code>--vg-muted</code></td>
+<td><code>#B6B8BA</code></td>
+<td>Datas, unidades, descrição e ajuda</td>
+</tr>
+<tr>
+<td>Ação e seleção</td>
+<td><code>--vg-accent</code></td>
+<td><code>#00B2ED</code></td>
+<td>Ação principal, marcador de seleção ou posição atual</td>
+</tr>
+<tr>
+<td>Texto sobre ação</td>
+<td><code>--vg-on-accent</code></td>
+<td><code>#071116</code></td>
+<td>Rótulo e ícone em botão ciano</td>
+</tr>
+<tr>
+<td>Divisão estrutural</td>
+<td><code>--vg-border</code></td>
+<td><code>#424549</code></td>
+<td>Separar linhas, colunas e grupos já identificáveis</td>
+</tr>
+<tr>
+<td>Limite interativo</td>
+<td><code>--vg-control-border</code></td>
+<td><code>#85898D</code></td>
+<td>Contorno necessário para reconhecer campo ou controle</td>
+</tr>
+<tr>
+<td>Foco de teclado</td>
+<td><code>--vg-focus</code></td>
+<td><code>#80DFFF</code></td>
+<td>Anel externo no controle focado</td>
+</tr>
+</tbody></table></div>
+<p>No original, o texto do botão é branco. Com a paleta proposta, o par texto principal/ciano fornece aproximadamente <strong>2,24:1</strong>. O botão em código usa tinta escura sobre ciano, com <strong>7,80:1</strong>. Quando um rótulo branco é importante para a composição, use o botão grafite. Um ponto de ciano junto de “Estoque baixo” reforça a leitura do estado já escrito. Para um erro de formulário, acrescente ícone e mensagem junto ao campo. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Critério de contraste de texto do W3C</a></p>
+<h2 id="vidro-e-planos">Vidro e planos</h2>
+<ol>
+<li>Construa a área de trabalho sobre grafite opaco. Identifique o conteúdo que exige estabilidade visual, como texto longo, traços de um gráfico ou o vídeo em reprodução.</li>
+<li>Escolha uma superfície que tenha motivo para se sobrepor ao contexto, como uma gaveta, painel de ferramentas ou barra inferior. Deixe que formas grandes e neutras do plano de trás produzam a variação tonal. Sobre um fundo liso, a aparência será naturalmente mais uniforme.</li>
+<li>Aplique transparência e <code>backdrop-filter</code> apenas à superfície escolhida. O pacote usa grafite a 78% em <code>--vg-glass-fill</code> e desfoque de 20 px em <code>--vg-blur</code>. A tinta escura da camada contém os realces do fundo. O título, os ícones e o contorno de foco são pintados em primeiro plano.</li>
+<li>Durante a rolagem, observe o momento em que o vidro cobre uma área clara. Se o texto perder definição, aumente a cobertura do grafite. Em ambientes sem desfoque ou com transparência reduzida, use a superfície opaca. O controle conserva a posição, o rótulo e a hierarquia.</li>
+</ol>
+<p>Na documentação de sistemas, a árvore de páginas pode receber o vidro enquanto texto e código ficam em superfície estável. No editor de vídeo, reserve o efeito para navegação e ferramentas. Preserve a cor e a nitidez da prévia. Barras de áudio, fotos e amostras de cor pertencem ao conteúdo do usuário e podem usar cores próprias. <a href="../references/imagens/pc-documentacao-de-sistemas.png">Documentação no PC</a> · <a href="../references/imagens/pc-editor-de-video.png">Editor no PC</a></p>
+<h2 id="tipografia-e-dados">Tipografia e dados</h2>
+<p>Use <strong>Roboto</strong>, quando instalada, seguida de Segoe UI, system-ui e sans-serif. A pilha funciona localmente. Adote uma base relativa à preferência de tamanho do usuário. A tabela apresenta tamanho e altura de linha em pixels CSS equivalentes na base de 16 px.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Tamanho / linha</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Legenda</td>
+<td>12 / 16</td>
+<td>Rótulo curto de eixo, unidade, marca de tempo</td>
+</tr>
+<tr>
+<td>Auxiliar</td>
+<td>14 / 20</td>
+<td>Origem de um evento, data, código de produto</td>
+</tr>
+<tr>
+<td>Corpo</td>
+<td>16 / 24</td>
+<td>Descrição, configuração e conteúdo de leitura</td>
+</tr>
+<tr>
+<td>Seção</td>
+<td>20 / 28</td>
+<td>Agrupamento de controles ou título de painel</td>
+</tr>
+<tr>
+<td>Título de página</td>
+<td>28 / 34 em tela estreita, 36 / 44 em ampla</td>
+<td>Assunto principal da tela</td>
+</tr>
+</tbody></table></div>
+<p>Use peso 400 no texto corrido, 500 para ênfase moderada e 700 em títulos e valores prioritários. Combine tamanho e espaço antes de aumentar o peso. Em uma tabela de valores, alinhe a coluna numérica à direita e use algarismos tabulares. Em uma cronometragem de vídeo, mantenha os algarismos com largura estável. Em documentação, limite a medida da coluna editorial a cerca de 60–75 caracteres, ajustando-a à fonte real. Um arquivo, código ou valor longo deve continuar acessível ao abrir o detalhe.</p>
+<h2 id="espaco-e-forma">Espaço e forma</h2>
+<p>Use a escala <strong>4, 8, 12, 16, 24, 32 e 48 px</strong>. Pares que se leem juntos ficam mais próximos do que grupos adjacentes. Comece com 4 px entre título de tarefa e metadado, 8 px entre ícone e rótulo, 16 px dentro de um grupo e 24–32 px entre seções. Ajuste à densidade do produto e preserve os alinhamentos.</p>
+<p>Adote <strong>12 px</strong> de raio para controles retangulares, <strong>20 px</strong> para painéis destacados e <strong>999 px</strong> para cápsulas. Uma grade de calendário pode ter células retas dentro de um contêiner com cantos suaves. Fileiras de inventário compartilham o mesmo plano. Na ação principal, a cápsula ampla cria a continuidade com a referência. Em barras técnicas, agrupe ferramentas por função e use contornos discretos.</p>
+<p>Ícones de linha usam uma família coerente, cantos arredondados e espessura óptica constante. Para um ícone de 24 px, comece com traço de 2 px e ajuste o desenho ao tamanho final. Alinhe o centro óptico com o texto. Amplie a área de clique ou toque por meio do controle que envolve o desenho. Na web móvel, o pacote adota 44 px de altura mínima para controles. Em Android nativo, mapeie tipografia a unidades escaláveis, espaçamento a unidades independentes de densidade e use alvos adequados à plataforma.</p>
+<h2 id="leitura-da-composicao">Leitura da composição</h2>
+<p>Reduza a tela até a dimensão de uma miniatura. Deve ser possível localizar a área de trabalho principal e sua ação prioritária pelo contraste entre massas. Volte ao tamanho real e procure um objeto, seu estado e a ação seguinte. Se o ciano disputar atenção com todos os títulos, conserve-o na ação e nos poucos indicadores que realmente informam a tarefa. <a href="componentes.html">Componentes</a> · <a href="revisao.html">Revisão de uma implementação</a></p>
+</main></div><footer class="foot"><div class="wrap"><span>Vidro Grafite · Guia de interface</span><a href="../guia.html">Início do guia</a></div></footer></body></html>

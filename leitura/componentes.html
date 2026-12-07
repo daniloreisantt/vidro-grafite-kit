@@ -1,0 +1,136 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Componentes · Vidro Grafite</title><link rel="stylesheet" href="../assets/manual.css"></head><body><a href="#principal" class="skip">Pular para o conteúdo</a><header class="mast"><div class="wrap"><a class="brand" href="../guia.html">Vidro Grafite</a><nav aria-label="Atalhos"><a href="../leitura/galeria.html">Galeria</a><a href="../assets/web/componentes.html">Demonstração</a><a href="../leitura/aplicacao.html">Usar a skill</a></nav></div></header><div class="reader wrap"><nav class="side" aria-label="Capítulos e seções"><a href="fundamentos.html">Fundamentos</a><a href="componentes.html" aria-current="page">Componentes</a><a href="layouts.html">Layouts por tarefa</a><a href="galeria.html">Galeria de referências</a><a href="aplicacao.html">Aplicação em projetos</a><a href="revisao.html">Revisão de interface</a><p class="inside">Nesta página</p><a class="toc" href="#acoes-e-ferramentas">Ações e ferramentas</a><a class="toc" href="#campos-busca-e-formularios">Campos, busca e formulários</a><a class="toc" href="#abas-filtros-e-interruptores">Abas, filtros e interruptores</a><a class="toc" href="#listas-tabelas-e-quadros">Listas, tabelas e quadros</a><a class="toc" href="#graficos-e-midia">Gráficos e mídia</a><a class="toc" href="#sobreposicoes-e-respostas-do-sistema">Sobreposições e respostas do sistema</a></nav><main id="principal" class="prose"><h1 id="componentes-e-comportamento">Componentes e comportamento</h1>
+<p>Escolha o componente pelo efeito esperado. “Publicar” conclui uma ação, “Relatórios” abre um destino e “Bloquear sites” muda uma configuração persistente. Eles podem compartilhar tipografia, acabamento e ícones, mas precisam de rótulos, semântica e feedback próprios. Os exemplos que acompanham o pacote podem ser abertos localmente. <a href="../assets/web/componentes.html">Demonstração de componentes</a> · <a href="../assets/web/componentes.css">Estilos dos componentes</a></p>
+<h2 id="acoes-e-ferramentas">Ações e ferramentas</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Forma e posição</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Próximo passo principal</td>
+<td>Cápsula ciano com verbo específico. “Exportar vídeo” na barra do editor, “Enviar” junto ao campo de mensagem</td>
+<td>O rótulo caracteriza o resultado. Quando depender de uma seleção, indique o requisito próximo ao controle</td>
+</tr>
+<tr>
+<td>Ação complementar</td>
+<td>Cápsula grafite ou botão de contorno. “Filtrar” junto à busca</td>
+<td>Conte filtros ativos no rótulo ou no resumo. Dê acesso a “Limpar filtros” quando houver filtros aplicados</td>
+</tr>
+<tr>
+<td>Ferramenta frequente</td>
+<td>Botão compacto com ícone de linha. Agrupe cortar, dividir e remover pela função</td>
+<td>Dê nome acessível e dica de ferramenta para ponteiro e teclado. Um atalho disponível pode aparecer junto do nome</td>
+</tr>
+<tr>
+<td>Ação destrutiva</td>
+<td>Verbo que nomeia o objeto, dentro do contexto onde ele está selecionado</td>
+<td>Para remoção reversível, ofereça desfazer. Para perda importante, explique o que será apagado e peça confirmação proporcional</td>
+</tr>
+<tr>
+<td>Navegação</td>
+<td>Link com título do destino. A seleção pode ter fundo elevado, texto em destaque ou linha lateral</td>
+<td>Em uma página atual, exponha esse estado à tecnologia assistiva, por exemplo com <code>aria-current=&quot;page&quot;</code></td>
+</tr>
+</tbody></table></div>
+<p>No celular, uma ação frequente pode ficar em uma barra inferior com margem para a área segura. Dê ao último item rolável espaço para ficar totalmente visível acima da barra. Com o teclado virtual aberto, mantenha acessíveis o campo e a ação que o conclui. No PC, “Novo lançamento” pode ficar no cabeçalho do Financeiro. Na resposta de um chamado, a proximidade entre “Responder” e o texto digitado informa melhor o escopo da ação.</p>
+<h3 id="estados-de-interacao">Estados de interação</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Tratamento</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Repouso</td>
+<td>Cor e forma do papel original</td>
+<td>Botão ciano, controle secundário grafite</td>
+</tr>
+<tr>
+<td>Ponteiro sobre o alvo</td>
+<td>Mudança breve de superfície ou contorno</td>
+<td>A linha da tabela destaca o produto que abriria</td>
+</tr>
+<tr>
+<td>Pressionado</td>
+<td>Pequena redução de luminosidade durante a ativação</td>
+<td>O rótulo e a largura do botão ficam estáveis</td>
+</tr>
+<tr>
+<td>Foco de teclado</td>
+<td>Anel externo visível, 3 px com afastamento de 3 px no kit</td>
+<td>O foco sobre um item selecionado continua distinguível da seleção</td>
+</tr>
+<tr>
+<td>Seleção persistente</td>
+<td>Fundo, marca ou sublinhado acompanhado de nome e estado programático</td>
+<td>“Em andamento” ativo entre três estágios</td>
+</tr>
+<tr>
+<td>Ocupado</td>
+<td>Rótulo de progresso e proteção contra acionamento repetido</td>
+<td>“Publicando…” ocupa o mesmo lugar de “Publicar”. Ao terminar, anuncie o resultado</td>
+</tr>
+<tr>
+<td>Indisponível</td>
+<td>Tratamento visual discreto e motivo quando ele ajuda a avançar</td>
+<td>“Selecione um clipe para exportar”. Controles nativamente desativados ficam fora da sequência de tabulação</td>
+</tr>
+</tbody></table></div>
+<p>O código usa 140 ms para transições curtas e reduz esse tempo a zero quando a pessoa solicita movimento reduzido. O estado final deve ser reconhecível pelo texto, forma ou posição mesmo com transição instantânea.</p>
+<h2 id="campos-busca-e-formularios">Campos, busca e formulários</h2>
+<p>Use rótulo visível acima do campo quando a função precisar ser reconhecida depois da digitação. Texto de exemplo dentro do campo pode demonstrar o formato. Um campo de busca isolado com ícone de lupa ainda precisa de nome acessível. Distinga foco do campo e erro de validação. Associe o erro por identificador, use <code>aria-invalid</code> quando aplicável e preserve o valor para correção.</p>
+<p>Em formulários longos, aproxime instruções do campo relevante e agrupe opções relacionadas sob uma legenda. Para um período, deixe claras as datas inicial e final e a possibilidade de corrigir uma seleção incompleta. Em pesquisa, mantenha termo e filtros visíveis quando não houver resultado. Em edição com salvamento automático, diferencie “Salvando…”, “Alterações salvas” e falha com possibilidade de tentar novamente. O indicador de sucesso deve refletir a confirmação real do salvamento.</p>
+<h2 id="abas-filtros-e-interruptores">Abas, filtros e interruptores</h2>
+<p>Use abas para alternar painéis do mesmo contexto, links para destinos e filtros para restringir o conjunto exibido. Quando adotar o padrão ARIA de abas, implemente a relação entre aba e painel, seleção e movimentação por setas segundo a orientação. Com conteúdo que demora a carregar, a ativação manual preserva a navegação fluida entre títulos. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/">Padrão de abas do W3C</a></p>
+<p>Um interruptor comunica uma configuração binária, como “Bloquear aplicativos durante o foco”. O rótulo identifica a configuração em ambos os estados. O botão deslizante muda de posição e o estado é lido por tecnologia assistiva. Para tarefas concluídas ou opções independentes, uma caixa de seleção com texto associado permite marcar e desmarcar com teclado. Um bloqueio que depende de conexão com o dispositivo precisa distinguir <strong>regra configurada</strong>, <strong>aplicação pendente</strong> e <strong>bloqueio ativo</strong>.</p>
+<h2 id="listas-tabelas-e-quadros">Listas, tabelas e quadros</h2>
+<ul>
+<li><strong>Lista.</strong> Faça o nome do objeto dominar a linha, seguido de um metadado que ajude a distingui-lo. Se houver uma ação contextual, dê a ela um alvo próprio. Evite embutir um segundo botão dentro de um botão que ocupa a linha inteira.</li>
+<li><strong>Tabela.</strong> Use cabeçalhos de linha ou coluna conforme o dado. Alinhe quantidades e valores à direita. Se a tabela ordenar, um botão no cabeçalho ativa a ordenação e a coluna informa a direção. Em tela estreita, preserve a relação entre rótulo e valor na representação compacta.</li>
+<li><strong>Quadro de tarefas.</strong> Use coluna, contagem e ordem estável para comunicar a etapa. Além de arrastar cartões, ofereça uma ação como “Mover para…”. Após a mudança, atualize totais e posição do item e anuncie o resultado. <a href="../references/imagens/pc-projetos.png">Quadro aprovado</a></li>
+<li><strong>Histórico.</strong> Hora, autor e evento formam uma unidade textual. A linha vertical pode ser decorativa. Indique a data quando os registros atravessarem a meia-noite e a ordem quando houver risco de interpretação ambígua.</li>
+</ul>
+<h2 id="graficos-e-midia">Gráficos e mídia</h2>
+<p>Em séries financeiras, combine legenda e posição com cor. Deixe disponíveis o período, a unidade e o valor de cada série por texto ou tabela equivalente. Diferencie o realce de uma barra selecionada da cor que identifica a própria série. Ações acessíveis por teclado devem revelar a mesma informação oferecida ao passar o ponteiro.</p>
+<p>No editor de vídeo, separe visualmente controle de transporte, régua, clipe selecionado e posição de reprodução. O cursor cruza as trilhas e tem um marcador com geometria identificável. Preserve a proporção da prévia e a legibilidade do código de tempo. Ofereça acesso à precisão de edição por campos ou controles além do arraste.</p>
+<h2 id="sobreposicoes-e-respostas-do-sistema">Sobreposições e respostas do sistema</h2>
+<p>Um painel lateral não modal permite continuar trabalhando na área central. Um diálogo modal mantém a interação no diálogo, identifica o título e devolve o foco ao controle que o abriu quando esse controle ainda existe. Ofereça botão de fechar rotulado e trate Escape segundo a função do diálogo. Para listas de opções unidas a uma ação, posicione a superfície perto do acionador e acomode as bordas da janela. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">Padrão de diálogos modais do W3C</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Condição do conteúdo</th>
+<th>Resposta útil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primeiro uso</td>
+<td>Nomeie o que aparecerá ali e ofereça a ação de criar, quando disponível</td>
+</tr>
+<tr>
+<td>Nenhum resultado filtrado</td>
+<td>Mostre o termo ou filtro em efeito e a ação de alterar ou limpar</td>
+</tr>
+<tr>
+<td>Carregamento</td>
+<td>Preserve a geometria que orienta a leitura e indique qual região está carregando</td>
+</tr>
+<tr>
+<td>Falha recuperável</td>
+<td>Diga o que falhou, mantenha o contexto e ofereça tentar novamente</td>
+</tr>
+<tr>
+<td>Sem permissão</td>
+<td>Identifique a operação afetada e o caminho disponível ao usuário</td>
+</tr>
+<tr>
+<td>Sucesso</td>
+<td>Atualize o objeto na tela e anuncie uma confirmação breve, sem deslocar o foco sem necessidade</td>
+</tr>
+</tbody></table></div>
+<p>O comportamento de cada padrão deve funcionar com o mecanismo de interface já utilizado pelo produto. A demonstração cobre uma seleção dos componentes. Os gráficos, a edição de mídia e os fluxos de negócio desta referência especificam decisões para as respectivas implementações.</p>
+</main></div><footer class="foot"><div class="wrap"><span>Vidro Grafite · Guia de interface</span><a href="../guia.html">Início do guia</a></div></footer></body></html>

@@ -1,0 +1,136 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisão de interface · Vidro Grafite</title><link rel="stylesheet" href="../assets/manual.css"></head><body><a href="#principal" class="skip">Pular para o conteúdo</a><header class="mast"><div class="wrap"><a class="brand" href="../guia.html">Vidro Grafite</a><nav aria-label="Atalhos"><a href="../leitura/galeria.html">Galeria</a><a href="../assets/web/componentes.html">Demonstração</a><a href="../leitura/aplicacao.html">Usar a skill</a></nav></div></header><div class="reader wrap"><nav class="side" aria-label="Capítulos e seções"><a href="fundamentos.html">Fundamentos</a><a href="componentes.html">Componentes</a><a href="layouts.html">Layouts por tarefa</a><a href="galeria.html">Galeria de referências</a><a href="aplicacao.html">Aplicação em projetos</a><a href="revisao.html" aria-current="page">Revisão de interface</a><p class="inside">Nesta página</p><a class="toc" href="#fidelidade-visual">Fidelidade visual</a><a class="toc" href="#contraste-e-interacao">Contraste e interação</a><a class="toc" href="#matriz-de-tamanhos-e-dados">Matriz de tamanhos e dados</a><a class="toc" href="#evidencia-de-revisao">Evidência de revisão</a></nav><main id="principal" class="prose"><h1 id="revisao-de-uma-tela">Revisão de uma tela</h1>
+<p>Escolha o mockup mais próximo pela tarefa e abra-o ao lado da implementação. Anote o cenário real da comparação, por exemplo, “encontrar um produto com saldo baixo e abrir seu detalhe”. A escala do PNG depende de como ele é exibido. Faça a comparação por hierarquia, densidade, proporção e comportamento. <a href="galeria.html">Galeria</a></p>
+<h2 id="fidelidade-visual">Fidelidade visual</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Evidência esperada</th>
+<th>Correção frequente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O usuário identifica a ação prioritária?</td>
+<td>O verbo principal indica o resultado e o ciano chama a atenção para ele</td>
+<td>Mudar ações auxiliares para grafite e aproximar a ação de seu objeto</td>
+</tr>
+<tr>
+<td>O desfoque produz profundidade com texto nítido?</td>
+<td>O fundo perde detalhes, o rótulo conserva arestas e contraste ao rolar</td>
+<td>Aplicar o efeito na camada de fundo e aumentar a cobertura escura</td>
+</tr>
+<tr>
+<td>Os grupos continuam legíveis com pouca cor?</td>
+<td>Ordem, peso, rótulo, ícone ou posição identificam seleção e estado</td>
+<td>Juntar texto a indicadores, aproximar pares e afastar seções</td>
+</tr>
+<tr>
+<td>A organização responde à atividade?</td>
+<td>Na documentação cabe uma linha confortável de texto. No editor de vídeo a régua coincide com clipes e áudio</td>
+<td>Redimensionar a região de trabalho e recolher o painel menos usado</td>
+</tr>
+<tr>
+<td>O tamanho dos controles corresponde à densidade?</td>
+<td>Botões de criação têm presença. Ícones de ferramentas permanecem localizáveis. Listas permitem percorrer várias linhas</td>
+<td>Ajustar o alvo de interação separadamente do tamanho do desenho</td>
+</tr>
+</tbody></table></div>
+<h2 id="contraste-e-interacao">Contraste e interação</h2>
+<p>Os números abaixo são razões aproximadas entre pares opacos sRGB da paleta. Os cálculos de aceite devem usar a precisão integral. Com vidro, imagem, sobreposição ou estado ativo, avalie a cor composta realmente exibida nos fundos plausíveis. O contraste da página completa e a acessibilidade do produto exigem avaliação própria.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Par de cores</th>
+<th>Contraste aproximado</th>
+<th>Uso adequado no kit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Texto principal / fundo geral</td>
+<td>17,34:1</td>
+<td>Títulos, dados e corpo</td>
+</tr>
+<tr>
+<td>Texto auxiliar / superfície elevada</td>
+<td>7,34:1</td>
+<td>Datas, ajuda e metadados</td>
+</tr>
+<tr>
+<td>Tinta sobre ação / ciano</td>
+<td>7,80:1</td>
+<td>Texto e ícone do botão principal</td>
+</tr>
+<tr>
+<td>Texto principal / ciano</td>
+<td>2,24:1</td>
+<td>Referência visual da captura. Na implementação, use a tinta sobre ação</td>
+</tr>
+<tr>
+<td>Contorno interativo / superfície elevada</td>
+<td>4,14:1</td>
+<td>Limite de campo ou estado essencial</td>
+</tr>
+<tr>
+<td>Divisão estrutural / superfície</td>
+<td>1,75:1</td>
+<td>Divisor decorativo entre grupos já identificáveis</td>
+</tr>
+</tbody></table></div>
+<p>Como referência de nível AA, texto comum requer 4,5:1 e texto grande, 3:1. Para esse critério, texto grande começa em 18 pt regulares ou 14 pt em negrito, equivalentes a aproximadamente 24 ou 18,67 px CSS. Elementos gráficos indispensáveis à identificação de controles e estados requerem 3:1 contra as cores adjacentes aplicáveis. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Contraste de texto</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Contraste não textual</a></p>
+<ol>
+<li><strong>Só com teclado</strong>, percorra o fluxo principal com Tab, Shift+Tab, Enter e Espaço conforme o controle. Confirme que o foco continua perceptível sobre itens já selecionados e que uma barra fixa não cobre o destino focado. No diálogo, confira retorno ao acionador após fechar. <a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html">Foco sem obstrução</a></li>
+<li><strong>Com leitor de tela</strong>, percorra o título da página, as regiões e seus controles. Verifique nome, função, estado de seleção, mensagem de erro e anúncio após salvar. Para um botão de ícone, o nome deve dizer o efeito de acioná-lo. “Filtrar produtos” informa mais que “Funil”.</li>
+<li><strong>Com toque</strong>, tente usar dois controles adjacentes sem acertar por engano o vizinho. O kit adota 44 px como alvo de controle independente. O critério WCAG 2.2 AA considera 24 × 24 px CSS ou as condições de espaçamento e exceções previstas no próprio critério. Em um quadro de tarefas, inclua um caminho para mover cartões sem arrastar. <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Tamanho do alvo</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">Movimentos de arrastar</a></li>
+<li><strong>Com preferências do usuário</strong>, aplique movimento reduzido, desabilite o desfoque e confira o modo de alto contraste quando suportado. A aparência opaca deve permitir ler, localizar e acionar os mesmos controles. Deixe que os indicadores nativos de foco e seleção funcionem nas cores forçadas.</li>
+</ol>
+<h2 id="matriz-de-tamanhos-e-dados">Matriz de tamanhos e dados</h2>
+<p>Escolha larguras imediatamente abaixo e acima de cada mudança estrutural. Como amostra prática, confira uma janela de PC de 1440 px, uma intermediária de 900 px, um celular de 390 px e uma largura efetiva de 320 px CSS. No demonstrador, inclua a vizinhança de 48 e 68 rem. Em telas com rolagem vertical, verifique a reorganização do conteúdo a 320 px. Grades, trilhas e tabelas que exigem duas dimensões podem ter rolagem local com acesso aos controles. <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Reorganização do conteúdo</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Ensaio</th>
+<th>Dados ou ação para reproduzir</th>
+<th>Resultado a observar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nomes extensos</td>
+<td>Use “Reunião de revisão de integrações e documentação técnica”</td>
+<td>O texto quebra ou possui um detalhe acessível. A ação vizinha permanece utilizável</td>
+</tr>
+<tr>
+<td>Valores extremos</td>
+<td>Mostre “−R$ 1.234.567,89” e “0 un.”</td>
+<td>Sinal, moeda, casas decimais e unidade continuam associados ao valor</td>
+</tr>
+<tr>
+<td>Quantidade variável</td>
+<td>Compare zero, um e cinquenta itens</td>
+<td>A tela distingue primeiro uso, filtro vazio e lista populada. O último item pode receber foco</td>
+</tr>
+<tr>
+<td>Tarefa interrompida</td>
+<td>Abra detalhe, digite rascunho, alterne contexto e retorne</td>
+<td>O texto, o objeto ao qual ele pertence e a posição de retorno permanecem coerentes</td>
+</tr>
+<tr>
+<td>Mutação pendente</td>
+<td>Simule atraso e falha ao publicar, enviar ou salvar</td>
+<td>O acionamento repetido é tratado, os dados continuam recuperáveis e a confirmação reflete o resultado real</td>
+</tr>
+<tr>
+<td>Superfície móvel</td>
+<td>Role uma imagem clara por baixo da barra e abra o teclado</td>
+<td>Texto, foco e ação de concluir permanecem visíveis sobre o fundo mais claro</td>
+</tr>
+<tr>
+<td>Tamanho de texto</td>
+<td>Amplie texto, aumente zoom e use uma janela baixa</td>
+<td>Ações, mensagens e menus continuam alcançáveis sem recorte indevido</td>
+</tr>
+</tbody></table></div>
+<h2 id="evidencia-de-revisao">Evidência de revisão</h2>
+<p>Registre o fluxo exercitado, largura, modo de entrada e estado do componente. Para um desvio visual, anexe um recorte da implementação e cite o mockup de comparação. Para uma falha funcional, anote os passos, o resultado observado, o impacto e o resultado esperado.</p>
+<p>Suponha que, ao navegar com Tab em 390 px, “Responder” cubra a última entrada do histórico do chamado. Registre o componente que cobre o item e quanto dele permanece visível. Reserve espaço de rolagem equivalente à área ocupada pelo compositor e repita o teste com o teclado virtual aberto.</p>
+<p>A evidência pode ser uma captura, uma medição de contraste ou um percurso de teclado registrado, conforme a natureza do problema. Indique o que foi executado e marque como pendentes as verificações que ainda exigem dispositivo, leitor de tela ou dados reais.</p>
+</main></div><footer class="foot"><div class="wrap"><span>Vidro Grafite · Guia de interface</span><a href="../guia.html">Início do guia</a></div></footer></body></html>

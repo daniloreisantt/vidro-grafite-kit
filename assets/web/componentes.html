@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Componentes · Vidro grafite</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="componentes.css">
+  <script src="demo.js" defer></script>
+</head>
+<body class="vg vg-demo">
+  <a class="vg-skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="vg-header">
+    <div class="vg-header-inner">
+      <strong class="vg-brand"><span class="vg-mark" aria-hidden="true"></span>Vidro grafite</strong>
+      <nav class="vg-nav" aria-label="Nesta página">
+        <a href="#material">Material</a>
+        <a href="#campos">Campos e ações</a>
+        <a href="#lista">Listas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="vg-shell" id="conteudo" tabindex="-1">
+    <div class="vg-intro">
+      <h1>Componentes</h1>
+      <p class="vg-muted">Experimente o desfoque, navegue pelo formulário com o teclado e compare as densidades de uma lista.</p>
+    </div>
+    <div class="vg-grid">
+      <section class="vg-section" id="material" aria-labelledby="titulo-material">
+        <h2 id="titulo-material">Material de navegação</h2>
+        <div class="vg-stage">
+          <div class="vg-glass vg-sample">
+            <h3>Documentação</h3>
+            <p class="vg-muted vg-small">Texto e ícones permanecem nítidos sobre o painel.</p>
+          </div>
+        </div>
+        <label class="vg-check vg-small"><input type="checkbox" id="solid">Usar superfície opaca</label>
+        <p class="vg-caption">A preferência do sistema por transparência reduzida também se aplica.</p>
+      </section>
+      <section class="vg-section" id="campos" aria-labelledby="titulo-campos">
+        <h2 id="titulo-campos">Campos e ações</h2>
+        <form id="preview-form" class="vg-stack" novalidate>
+          <div class="vg-field">
+            <label for="item-name">Nome do item</label>
+            <input id="item-name" class="vg-input" name="nome" type="text" required maxlength="100"
+                   autocomplete="off" aria-describedby="name-help name-error">
+            <p id="name-help" class="vg-caption">Use até 100 caracteres para testar a prévia.</p>
+            <p id="name-error" class="vg-error vg-small" role="alert" aria-atomic="true"></p>
+          </div>
+          <div class="vg-actions">
+            <button class="vg-button vg-button--primary" type="submit">Abrir prévia</button>
+            <button class="vg-button vg-button--secondary" type="reset" id="clear" disabled>Limpar campo</button>
+          </div>
+          <p id="preview-status" class="vg-preview-note vg-small vg-muted" role="status"></p>
+        </form>
+      </section>
+      <section class="vg-section vg-line" id="lista" aria-labelledby="titulo-lista">
+        <div class="vg-tasks-head">
+          <h2 id="titulo-lista">Lista de revisão</h2>
+          <label class="vg-check vg-small"><input type="checkbox" id="compact">Linhas compactas</label>
+        </div>
+        <ul class="vg-list" id="review-list">
+          <li class="vg-choice"><label class="vg-check"><input type="checkbox" checked><span class="vg-task-title">Confirmar hierarquia</span></label></li>
+          <li class="vg-choice"><label class="vg-check"><input type="checkbox"><span class="vg-task-title">Revisar foco do teclado</span></label></li>
+          <li class="vg-choice"><label class="vg-check"><input type="checkbox"><span class="vg-task-title">Conferir largura estreita</span></label></li>
+        </ul>
+        <p id="review-status" class="vg-check vg-small vg-muted vg-count" role="status">1 de 3 itens concluídos</p>
+      </section>
+      <section class="vg-section vg-line" aria-labelledby="titulo-tipografia">
+        <h2 id="titulo-tipografia">Hierarquia de leitura</h2>
+        <div class="vg-stack">
+          <div><h3>Revisão de interface</h3><p class="vg-muted">A margem aproxima cada descrição do item a que ela pertence.</p></div>
+          <p class="vg-small">Texto auxiliar · 14 / 20 px</p>
+          <p class="vg-caption">Legenda · 12 / 16 px</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="preview" class="vg-dialog" aria-labelledby="preview-title" aria-describedby="preview-description">
+    <div class="vg-dialog-header">
+      <h2 id="preview-title">Prévia do item</h2>
+      <button id="close-preview" class="vg-button vg-button--secondary vg-button--icon" type="button" autofocus
+              aria-label="Fechar prévia"><span class="vg-icon vg-icon--close" aria-hidden="true"></span></button>
+    </div>
+    <div class="vg-dialog-body">
+      <p id="preview-name" class="vg-break"></p>
+      <p id="preview-description" class="vg-muted vg-small">O nome digitado aparece aqui durante esta demonstração.</p>
+    </div>
+  </dialog>
+</body>
+</html>
